@@ -1055,14 +1055,7 @@
     dbBenchPressAcc:{ name:'DB Bench Press (per hand)', category:'strength', m:[0.2,0.28,0.38,0.48,0.58], f:[0.14,0.2,0.27,0.34,0.41] }
   };
 
-  /* Skalowanie allometryczne: progi ratio liczone względem efektywnej masy ciała
-     80 * (BW/80)^(2/3) zamiast liniowej masy ciała. Dla 105 kg daje 95,97 kg (progi ok. 8,6% niższe). */
-  var REF_BW_KG = 80;
-  function bodyweightKg(){
-    var bw = profile.weight;
-    if(!bw || bw <= 0) return bw;
-    return REF_BW_KG * Math.pow(bw / REF_BW_KG, 2/3);
-  }
+  function bodyweightKg(){ return profile.weight; }
   function roundNum(kg){ return Math.max(2.5, Math.round(kg/2.5)*2.5); }
   function roundLoad(kg){ return roundNum(kg) + ' kg'; }
   function ratioArrFor(lift){ return profile.gender === 'f' ? lift.f : lift.m; }
@@ -1957,200 +1950,119 @@
   var CALIBRATION_LOG_LIMIT = 3; // number of logs before calibrating mode turns off
 
   /* ================= This Week's WODs (real logged/programmed sessions) ================= */
-  var WEEKLY_WODS = [
-{"id": "friDec18arms", "day": "Piątek 18.12 — Biceps + przedramiona + abs (bez biegu)", "categories": ["strength", "gym"], "summary": "Lekki trening po zakwasach pleców, klatki i barków: curl z oparciem, nadgarstki i przedramiona, abs z piłką, Pallof i mobilność.", "strengthLifts": [], "notesRx": "Bez ciągnięcia pleców, wyciskania i ciężkich nosów (bez farmer carry, ab wheel, plank i pompek na kółkach). Ciężary startowe są szacunkami: preacher curl 20–22,5 kg łącznie (mniej niż 27 kg ze stania, bo bez bujania ciężar jest trudniejszy), seated hammer 17,5–20 kg na rękę, wrist curl 10 kg, reverse wrist curl 5–7,5 kg, piłka do rzutów 4–6 kg. Zapas 2–3 powtórzeń. Ostatnio biceps miał 6 serii w jednym treningu; dziś 5 serii, przy zmęczeniu łokci obniż ciężar. Rzuty piłką są dynamiczne, więc przy bólu pleców lub barków przejdź na wolniejsze rotacje.", "blocks": [{"title": "1 · Rozgrzewka — 5 min", "lines": ["Krążenia nadgarstków i łokci, 1–2 lekkie serie curl."], "progression": false, "completionType": "doneNotDone"}, {"title": "2 · Biceps — 12 min", "lines": ["Co 2:00 naprzemiennie: preacher curl na łamanej 3×10 (20–22,5 kg łącznie) i seated hammer curl 2×10 (17,5–20 kg na rękę, plecy oparte). Opuszczanie 2–3 s, bez pełnego wyprostu łokcia.", {"text": "Preacher curl kg łącznie", "log": {"key": "fri18preacher", "mode": "weight_only", "label": "Preacher curl kg łącznie", "rounds": 3}}, {"text": "Seated hammer kg na rękę", "log": {"key": "fri18hammer", "mode": "weight_only", "label": "Seated hammer kg na rękę", "rounds": 2}}], "progression": false, "rounds": 3}, {"title": "3 · Przedramiona — 12 min", "lines": ["Co 1:30 naprzemiennie: wrist curl 3×15 (10 kg) i reverse wrist curl 3×15 (5–7,5 kg).", {"text": "Wrist curl kg", "log": {"key": "fri18wc", "mode": "weight_only", "label": "Wrist curl kg", "rounds": 3}}, {"text": "Reverse wrist curl kg", "log": {"key": "fri18rwc", "mode": "weight_only", "label": "Reverse wrist curl kg", "rounds": 3}}], "progression": false, "rounds": 3}, {"title": "4 · Abs — 15 min", "lines": ["3 rundy: half-kneeling rotational throw o ścianę 8/stronę z piłką 4–6 kg; sit-up throw 8; dead bug 8/stronę; Pallof press z gumą 10/stronę (najlżejsza guma, przy której 10 powt. to RPE 7).", {"text": "Piłka kg", "log": {"key": "fri18ball", "mode": "weight_only", "label": "Piłka kg"}}], "progression": false, "rounds": 3}, {"title": "5 · Mobilność — 6 min", "lines": ["Wrist rocks na podłodze, elbow rotations, plate curls 2,5–5 kg, stretch zginaczy i prostowników nadgarstka 20–30 s na rękę, thread the needle, 90/90 hip switch."], "progression": false, "completionType": "doneNotDone"}]},
+  var WEEKLY_WODS = [{
+  "id": "mon2112",
+  "day": "Poniedziałek 21.12 — Pause Snatch + Partner AMRAP",
+  "categories": [
+    "oly",
+    "cond"
+  ],
+  "summary": "Pause snatch (9 serii co 1:30, robocze 1RM 70 kg — tymczasowe) oraz 14-minutowy partner AMRAP: synchro burpees, snatche dzielone, bieg 300 m. Wersja Intermediate: sztanga 30 kg.",
+  "blocks": [
     {
-      id:'snatchvar1', day:'Weightlifting — Snatch Variations + Metcon',
-      categories:['oly','cond'],
-      summary:"A 15-minute running clock, one complex per minute across three ascending-load 5-minute blocks (Low Hang Power Snatch → Low Hang Deep Power Snatch → Low Hang Squat Snatch), then a 10-minute AMRAP pairing double-unders with power snatches.",
-      blocks:[
-        { title:"Weightlifting A — EMOM 5' (light load, 30-50%, RPE 4/10)", progression:true, rounds:5, lines:[
-          { text:'1 Snatch Pull + 3 Low Hang Power Snatch', log:{ key:'snatchVarA', mode:'weight_only', label:'Complex A (light)', rounds:5 } }
-        ]},
-        { title:"Weightlifting B — EMOM 5' (moderate load, 55-70%, RPE 6/10)", progression:true, rounds:5, lines:[
-          { text:'1 Snatch Pull + 2 Low Hang Deep Power Snatch', log:{ key:'snatchVarB', mode:'weight_only', label:'Complex B (moderate)', rounds:5 } }
-        ]},
-        { title:"Weightlifting C — EMOM 5' (heavy load, 70-85%, RPE 8/10)", progression:true, rounds:5, lines:[
-          { text:'1 Snatch Pull + 1 Low Hang Squat Snatch', log:{ key:'snatchVarC', mode:'weight_only', label:'Complex C (heavy)', rounds:5 } }
-        ]},
-        { title:"Metcon — AMRAP 10'", progression:false, completionType:'amrapScore', repsPerRound:45, lines:[
-          '36 Double-Unders',
-          { text:'9 Power Snatches', log:{ key:'powerSnatchMetcon', mode:'weight_only', label:'Power Snatch' } }
-        ]}
-      ],
-      notesRx:"One complex per minute for the full 15' running clock — no rest built in beyond whatever's left after each complex. Load should genuinely step up A → B → C; RPE 8 on C is a real top-end effort. The Metcon snatch weight is deliberately lighter than the EMOM's heavy end — this is a 10-minute capacity piece, not a strength test.",
-      strengthLifts:[]
+      "title": "Warm-up 1 — Mobilność (2 rundy)",
+      "progression": false,
+      "completionType": "doneNotDone",
+      "lines": [
+        "30 s na stronę Banded lat stretch (guma na rigu)",
+        "30 s Frog stretch (kołysanie w przód i w tył)"
+      ]
     },
     {
-      id:'cjvar1', day:'Weightlifting — Clean & Jerk Variations + Conditioning',
-      categories:['oly','cond'],
-      summary:"Three ascending-load complexes (Power Clean/Hang Power Clean/Push Press/Push Jerk/Split Jerk, each unbroken), then two 7-minute AMRAPs pairing a 200m run with Hang Power Cleans, then Shoulder-to-Overhead.",
-      blocks:[
-        { title:"Weightlifting A — Complex (Every 90 sec × 3 rounds, light load)", progression:true, rounds:3, lines:[
-          { text:'1 Power Clean + 1 Hang Power Clean + 1 Push Press + 1 Push Jerk + 1 Split Jerk — unbroken, RPE 4/10', log:{ key:'cjComplexA', mode:'weight_only', label:'Complex A (light)', rounds:3 } }
-        ]},
-        { title:"Weightlifting B — Complex (Every 90 sec × 3 rounds, moderate load)", progression:true, rounds:3, lines:[
-          { text:'1 Power Clean + 1 Hang Power Clean + 1 Push Jerk + 1 Split Jerk — unbroken, RPE 6/10', log:{ key:'cjComplexB', mode:'weight_only', label:'Complex B (moderate)', rounds:3 } }
-        ]},
-        { title:"Weightlifting C — Complex (Every 90 sec × 3 rounds, heavy load)", progression:true, rounds:3, lines:[
-          { text:'1 Power Clean + 1 Hang Power Clean + 1 Split Jerk — unbroken, RPE 8/10', log:{ key:'cjComplexC', mode:'weight_only', label:'Complex C (heavy)', rounds:3 } }
-        ]},
-        { title:"Conditioning A — AMRAP 7'", progression:false, completionType:'amrapScore', repsPerRound:11, lines:[
-          '200m Run',
-          { text:'10 Hang Power Cleans', log:{ key:'hangPowerCleanCond', mode:'weight_only', label:'Hang Power Clean' } }
-        ]},
-        { title:'Rest', progression:false, rest:true, lines:['3 minutes rest'] },
-        { title:"Conditioning B — AMRAP 7'", progression:false, completionType:'amrapScore', repsPerRound:11, lines:[
-          '200m Run',
-          { text:'10 Shoulder to Overhead', log:{ key:'s2ohCond', mode:'weight_only', label:'Shoulder to Overhead' } }
-        ]}
-      ],
-      notesRx:"Rx: Barbell 70/45kg. Intermediate: Barbell 50/35kg. Every complex is unbroken — hands don't leave the bar between the individual lifts in that round. Load should genuinely climb A → B → C; RPE 8 on C means a real top-end effort, not a comfortable finish.",
-      strengthLifts:[]
+      "title": "Warm-up 2 — Aktywacja (2 rundy)",
+      "progression": false,
+      "completionType": "doneNotDone",
+      "lines": [
+        "6 Snatch grip RDL z pustą sztangą (2 s pauzy pod kolanem)",
+        "5 Snatch press z PVC lub pustą sztangą"
+      ]
     },
     {
-      id:'squattempo1', day:'Strength — Back Squat (Tempo) + EMOM Circuit',
-      categories:['strength','cond'],
-      summary:"A 15-minute tempo squat block building toward a real 3RM of the day (3-2-1 tempo: slow eccentric, paused bottom, fast concentric), then a 5-round EMOM circuit rotating wall balls, calories, and burpee box jump-overs.",
-      blocks:[
-        { title:"Strength — Back Squat, Tempo 3-2-1 (Every 90 sec, build to a 3RM of the day)", progression:true, rounds:10, lines:[
-          { text:'3 reps @ tempo 3-2-1 (3 sec down, 2 sec pause at bottom, fast up) — building toward your heaviest clean triple today', log:{ key:'backSquat', mode:'weight_reps', label:'Back Squat (tempo)', rounds:10, roundSuggestions:[85,90,90,95,95,100,100,105,110,110] } }
-        ]},
-        { title:"Conditioning — EMOM 15' (5 laps through the 3-part circuit)", progression:false, lines:[
-          { text:'Min 1: 21 Wall Balls', log:{ key:'wallBallCircuit', mode:'count_only', label:'Wall Balls', rounds:5, unit:'reps' } },
-          { text:'Min 2: 15/12 Calories', log:{ key:'calsCircuit', mode:'count_only', label:'Calories', rounds:5, unit:'cals' } },
-          { text:'Min 3: 9 Burpee Box Jump-Overs (75/60cm)', log:{ key:'burpeeBoxCircuit', mode:'count_only', label:'Burpee Box Jump-Overs', rounds:5, unit:'reps' } }
-        ]}
-      ],
-      notesRx:"Rx: Wall Ball 9/6kg · 15/12 cals · box 75/60cm. Intermediate: Wall Ball 9kg (unchanged) · 12 cals · box 60cm. Every part of the EMOM circuit is loggable per lap (5 laps total) — log the real number you got in each minute, not just whether you finished.",
-      strengthLifts:[]
+      "title": "Warm-up 3 — Aproksymacja",
+      "progression": false,
+      "completionType": "doneNotDone",
+      "lines": [
+        "Pusta sztanga: 3 Pause snatch, pauza w pozycji każdego poziomu",
+        "2 Pause snatch @40% (~27,5 kg)",
+        "2 Pause snatch @50% (~35 kg)"
+      ]
     },
     {
-      id:'pelvicW1', day:'Friday — Week 1: Foundation', programId:'pelvicBicepChest', programOrder:1,
-      categories:['strength'],
-      summary:"Biceps/Chest growth + anterior pelvic tilt corrective, Week 1 of 6 — establishes baseline weights that Week 6 will retest against.",
-      blocks:[
-        { title:'Pelvic Tilt Corrective (10 min)', progression:false, completionType:'doneNotDone', lines:[
-          'Kneeling Hip Flexor Stretch — 30-45 sec per side',
-          '3x12 Glute Bridge',
-          '3x10 per side Dead Bug (slow, controlled)'
-        ]},
-        { title:'Chest — Barbell Floor Press (20 min, 4 Rounds)', progression:true, rounds:4, lines:[
-          { text:'Floor Press × 10 @ moderate load', log:{ key:'floorPress', mode:'weight_reps', label:'Floor Press', rounds:4 } }
-        ]},
-        { title:'Biceps — Z-Bar Curl (20 min, 4 Rounds)', progression:true, rounds:4, lines:[
-          { text:'Z-Bar Curl × 10', log:{ key:'ezBarCurlProg', mode:'weight_reps', label:'Z-Bar Curl', rounds:4 } }
-        ]}
-      ],
-      notesRx:"Week 1 of 6 — this session's weights become your baseline. Week 6 retests at this exact same weight for max reps, so log real numbers here, not a guess.",
-      strengthLifts:[]
+      "title": "Pause Snatch — co 1:30, 9 serii (13:30). Robocze 1RM = 70 kg (tymczasowe)",
+      "progression": false,
+      "rounds": 9,
+      "lines": [
+        {
+          "text": "2 serie × 4 Pause snatch @60% 1RM (~42,5 kg)",
+          "log": {
+            "key": "pauseSnatch60",
+            "mode": "weight_only",
+            "label": "Pause Snatch 60%",
+            "rounds": 2,
+            "roundSuggestions": [
+              42.5,
+              42.5
+            ]
+          }
+        },
+        {
+          "text": "3 serie × 2 Pause snatch @70% 1RM (~50 kg)",
+          "log": {
+            "key": "pauseSnatch70",
+            "mode": "weight_only",
+            "label": "Pause Snatch 70%",
+            "rounds": 3,
+            "roundSuggestions": [
+              50,
+              50,
+              50
+            ]
+          }
+        },
+        {
+          "text": "4 serie × 1 Pause snatch @80% 1RM (~55–57,5 kg)",
+          "log": {
+            "key": "pauseSnatch80",
+            "mode": "weight_only",
+            "label": "Pause Snatch 80%",
+            "rounds": 4,
+            "roundSuggestions": [
+              55,
+              55,
+              55,
+              57.5
+            ]
+          }
+        },
+        "Start z podłogi i pierwszy ciąg wolny, kontrolowany. W każdym powtórzeniu pauza 2 s nad kolanem."
+      ]
     },
     {
-      id:'pelvicW2', day:'Friday — Week 2: Tempo', programId:'pelvicBicepChest', programOrder:2,
-      categories:['strength'],
-      summary:"Same movement pattern, tempo-controlled — slows the eccentric to increase time under tension without adding load.",
-      blocks:[
-        { title:'Pelvic Tilt Corrective (10 min)', progression:false, completionType:'doneNotDone', lines:[
-          'Banded Glute Bridge, tempo 2 sec up-1 sec hold-2 sec down × 10',
-          '3x20-30 sec Hollow Hold',
-          'Kneeling Hip Flexor Stretch — 30-45 sec per side (maintain)'
-        ]},
-        { title:'Chest — Tempo Floor Press (20 min, 4 Rounds)', progression:true, rounds:4, lines:[
-          { text:'Floor Press × 8 @ tempo 3-1-1 (3 sec down, 1 sec pause, 1 sec up)', log:{ key:'floorPress', mode:'weight_reps', label:'Floor Press (tempo)', rounds:4 } }
-        ]},
-        { title:'Biceps — Tempo Z-Bar Curl (20 min, 4 Rounds)', progression:true, rounds:4, lines:[
-          { text:'Z-Bar Curl × 8 @ tempo 3-0-1 (3 sec down, 1 sec up)', log:{ key:'ezBarCurlProg', mode:'weight_reps', label:'Z-Bar Curl (tempo)', rounds:4 } }
-        ]}
-      ],
-      notesRx:"Week 2 of 6 — expect to use slightly less weight than Week 1 at this tempo; the slow eccentric is the point, not the number on the bar.",
-      strengthLifts:[]
-    },
-    {
-      id:'pelvicW3', day:'Friday — Week 3: Volume', programId:'pelvicBicepChest', programOrder:3,
-      categories:['strength'],
-      summary:"Higher-rep volume work with a chest superset and a biceps burnout finisher.",
-      blocks:[
-        { title:'Pelvic Tilt Corrective (10 min)', progression:false, completionType:'doneNotDone', lines:[
-          'Banded Lateral Walk — 3x10 steps per side',
-          '3x12 Weighted Glute Bridge',
-          'Kneeling Hip Flexor Stretch — 30-45 sec per side (maintain)'
-        ]},
-        { title:'Chest — Floor Press + Med Ball Squeeze Superset (20 min, 3 Rounds)', progression:false, rounds:3, lines:[
-          { text:'Floor Press × 15', log:{ key:'floorPress', mode:'weight_reps', label:'Floor Press', rounds:3 } },
-          '10 Med Ball Squeeze Press (isometric chest squeeze on the ball)'
-        ]},
-        { title:'Biceps — Z-Bar 21s + Band Curl Finisher (20 min)', progression:false, lines:[
-          { text:'Z-Bar 21s (7 bottom-half + 7 top-half + 7 full reps)', log:{ key:'ezBar21sProg', mode:'weight_only', label:'Z-Bar 21s' } },
-          'Band Curl to failure — 2 sets, both arms'
-        ]}
-      ],
-      notesRx:"Week 3 of 6 — this is a pump/volume week. Weight drops, reps and burn go up. The med ball squeeze is isometric — squeeze hard through the whole rep, don't rush it.",
-      strengthLifts:[]
-    },
-    {
-      id:'pelvicW4', day:'Friday — Week 4: Strength Bias', programId:'pelvicBicepChest', programOrder:4,
-      categories:['strength'],
-      summary:"Heavier, lower-rep work, plus rope climbs for real grip/bicep/lat loading.",
-      blocks:[
-        { title:'Pelvic Tilt Corrective (10 min)', progression:false, completionType:'doneNotDone', lines:[
-          '3x10 per side Single-Leg Glute Bridge',
-          { text:'Light Romanian Deadlift × 10', log:{ key:'lightRDLProg', mode:'weight_reps', label:'Light RDL', rounds:3 } },
-          'Kneeling Hip Flexor Stretch — 30-45 sec per side (maintain)'
-        ]},
-        { title:'Chest — Heavy Floor Press + Weighted Push-Ups (20 min)', progression:true, rounds:5, lines:[
-          { text:'Floor Press × 5 @ heavy', log:{ key:'floorPress', mode:'weight_reps', label:'Floor Press (heavy)', rounds:5 } },
-          { text:'Weighted Push-Ups × 8 (3 sets)', log:{ key:'weightedPushupProg', mode:'weight_only', label:'Weighted Push-Up' } }
-        ]},
-        { title:'Biceps — Heavy Z-Bar Curl + Rope Climb (20 min)', progression:true, rounds:5, lines:[
-          { text:'Z-Bar Curl × 6 @ heavy', log:{ key:'ezBarCurlProg', mode:'weight_reps', label:'Z-Bar Curl (heavy)', rounds:5 } },
-          '3-5 Rope Climb ascents (partial climbs are fine — real grip/bicep/lat load either way)'
-        ]}
-      ],
-      notesRx:"Week 4 of 6 — genuinely heavier, lower reps. The rope climb is there specifically for grip and bicep loading you can't get from curls alone.",
-      strengthLifts:[]
-    },
-    {
-      id:'pelvicW5', day:'Friday — Week 5: Unilateral', programId:'pelvicBicepChest', programOrder:5,
-      categories:['strength'],
-      summary:"Single-arm and single-leg work — exposes and corrects any left/right imbalance the bilateral weeks can hide.",
-      blocks:[
-        { title:'Pelvic Tilt Corrective (10 min)', progression:false, completionType:'doneNotDone', lines:[
-          { text:'Single-Leg RDL × 8 per leg', log:{ key:'singleLegRDLProg', mode:'weight_only', label:'Single-Leg RDL' } },
-          '3x20-30 sec per side Side Plank',
-          'Kneeling Hip Flexor Stretch — 30-45 sec per side (maintain)'
-        ]},
-        { title:'Chest — Single-Arm Landmine Press (20 min, 3 Rounds)', progression:true, rounds:3, lines:[
-          { text:'Single-Arm Landmine Press × 10 per side', log:{ key:'landminePress', mode:'weight_only', label:'Landmine Press', rounds:3 } }
-        ]},
-        { title:'Biceps — Single-Arm Band Curl (20 min, 3 Rounds)', progression:false, rounds:3, lines:[
-          '12 per side Single-Arm Band Curl'
-        ]}
-      ],
-      notesRx:"Week 5 of 6 — pay attention to any side that feels noticeably weaker or less stable. That's exactly the imbalance this week is designed to surface.",
-      strengthLifts:[]
-    },
-    {
-      id:'pelvicW6', day:'Friday — Week 6: Test & Integration', programId:'pelvicBicepChest', programOrder:6,
-      categories:['strength'],
-      summary:"Retest week — same weight as Week 1, max reps. The comparison is the point, not a new max.",
-      blocks:[
-        { title:'Pelvic Tilt Corrective — Full Circuit, Timed (10 min)', progression:false, completionType:'doneNotDone', lines:[
-          'Kneeling Hip Flexor Stretch — 30-45 sec per side',
-          '12 Glute Bridge',
-          '10 per side Dead Bug',
-          '20-30 sec per side Side Plank',
-          'Time the full circuit once through — compare to how it felt in Week 1'
-        ]},
-        { title:'Chest — Floor Press Retest (max reps @ Week 1 weight)', progression:false, lines:[
-          { text:'Floor Press — max reps @ your Week 1 weight', log:{ key:'floorPress', mode:'weight_reps', label:'Floor Press (retest)' } }
-        ]},
-        { title:'Biceps — Z-Bar Curl Retest (max reps @ Week 1 weight)', progression:false, lines:[
-          { text:'Z-Bar Curl — max reps @ your Week 1 weight', log:{ key:'ezBarCurlProg', mode:'weight_reps', label:'Z-Bar Curl (retest)' } }
-        ]}
-      ],
-      notesRx:"Week 6 of 6 — use the exact same weight you logged in Week 1 for both lifts, and just go for max clean reps. More reps than Week 1 at the same weight is your real progress marker for this cycle.",
-      strengthLifts:[]
+      "title": "Partner Conditioning — AMRAP 14' (cel: 4 pełne rundy + początek piątej)",
+      "progression": false,
+      "completionType": "amrapScore",
+      "repsPerRound": 30,
+      "lines": [
+        "10 Synchro bar-facing burpees",
+        {
+          "text": "20 Barbell snatches (dzielone, np. 5 + 5) — Intermediate 30 kg (RX 40/30 kg)",
+          "log": {
+            "key": "partnerSnatchBar",
+            "mode": "weight_only",
+            "label": "Sztanga w AMRAP",
+            "roundSuggestions": [
+              30
+            ]
+          }
+        },
+        "300 m Run (razem)",
+        "Wynik: rundy + powtórzenia pary (runda = 10 burpees + 20 snatchy; bieg nie liczy się do powtórzeń)"
+      ]
     }
+  ],
+  "notesRx": "Roboczy 1RM w snatchu = 70 kg jest założeniem do potwierdzenia. Pauza i wolny pierwszy ciąg sprawiają, że ciężar jest odczuwalnie cięższy niż zwykły snatch na tym samym procencie; jeśli 80% idzie czysto, ale wolno, zostań przy 55 kg. Pace AMRAP: około 3:00–3:15 na rundę, bieg jest limitem wyniku.",
+  "strengthLifts": []
+}
   ];
 
   /* Renders a block's lines as a neat spec list: "Min N:" lines get a small tag,
@@ -2444,10 +2356,10 @@
     var pct = Math.round((valueKg/bw)*100);
     var band = null;
     if(key === 'deadlift'){
-      band = bandLabel(valueKg/bodyweightKg(), ratioArrFor(findLift('deadlift')));
+      band = bandLabel(valueKg/bw, ratioArrFor(findLift('deadlift')));
     } else if(OTHER_LIFTS[key]){
       var arr = profile.gender === 'f' ? OTHER_LIFTS[key].f : OTHER_LIFTS[key].m;
-      band = bandLabel(valueKg/bodyweightKg(), arr);
+      band = bandLabel(valueKg/bw, arr);
     }
     var repsText = (reps && reps > 0) ? (' x ' + reps + ' reps') : '';
     return label + ': ' + valueKg + 'kg' + repsText + ' — ' + pct + '% of bodyweight' + (band ? ' (' + band + ' range for this lift)' : '') + '.';
@@ -4401,6 +4313,11 @@
      "{day} WOD") — once logged, it drops off This Week's WODs so the list reflects what's
      actually left to do, rather than showing sessions you've already finished. */
   function isWodCompleted(wod){
+    if(wod.programId){
+      return trainingHistory.some(function(e){
+        return e.programId === wod.programId && e.programOrder === wod.programOrder;
+      });
+    }
     return trainingHistory.some(function(e){ return e.label === wod.day + ' WOD'; });
   }
 
@@ -4770,10 +4687,11 @@
     return m + ':' + (s<10?'0':'') + s + ' (' + Math.round(sec) + ' sec)';
   }
 
-  function logHistoryEntry(label, categories, xp, details){
+  function logHistoryEntry(label, categories, xp, details, programId, programOrder){
     var levelsAfter = {};
     CATEGORY_ORDER.forEach(function(cat){ levelsAfter[cat] = Math.round((categoryState[cat].level + categoryState[cat].xp/100) * 10) / 10; });
     var entry = { date: new Date().toISOString().slice(0,10), label: label, categories: categories, xp: xp, levelsAfter: levelsAfter };
+    if(programId){ entry.programId = programId; entry.programOrder = programOrder; }
     if(details && details.length) entry.details = details;
     trainingHistory.push(entry);
     if(trainingHistory.length > MAX_HISTORY_ENTRIES) trainingHistory = trainingHistory.slice(trainingHistory.length - MAX_HISTORY_ENTRIES);
@@ -5396,7 +5314,7 @@
 
   function weeklyCardHtml(wod, wodIndex){
     var cardId = 'wcard-' + wod.id;
-    var isOpen = wod.id === 'friDec18arms' ? openCardIds[cardId] !== false : !!openCardIds[cardId];
+    var isOpen = !!openCardIds[cardId];
     var tagsHtml = wod.categories.map(function(c){ return '<span class="tag cat-' + c + '">' + CATEGORY_LABEL[c] + '</span>'; }).join('');
     var suggestions = wodSuggestedWeights(wod);
     var strLevelForTargets = Math.max(1, Math.min(5, Math.round(categoryState.strength.level + categoryState.strength.xp/100)));
@@ -6097,7 +6015,7 @@
         var cardId = 'wcard-' + wod.id;
         var before = snapshotCats(wod.categories);
         applyLogXp(wod.categories, xpSplit);
-        logHistoryEntry(wod.day + ' WOD', wod.categories, xpSplit, lines.slice());
+        logHistoryEntry(wod.day + ' WOD', wod.categories, xpSplit, lines.slice(), wod.programId, wod.programOrder);
         var after = snapshotCats(wod.categories);
         var barsHtml = miniBarsHtml(cardId, wod.categories, before, after);
         loggedNotes[cardId] =
@@ -6271,6 +6189,14 @@
         skillScores = d.skillScores || {};
         assignedPrograms = d.assignedPrograms || [];
         trainingHistory = d.trainingHistory || [];
+        trainingHistory.forEach(function(entry){
+          if(entry.programId) return;
+          var fridayOrder = null;
+          if(entry.date === '2026-09-15' && entry.label.indexOf('Friday') !== -1) fridayOrder = 1;
+          if(entry.date === '2026-09-16' && entry.label.indexOf('Strength') !== -1) fridayOrder = 2;
+          if(entry.date === '2026-09-23' && entry.label.indexOf('Strength') !== -1) fridayOrder = 3;
+          if(fridayOrder){ entry.programId = 'pelvicBicepChest'; entry.programOrder = fridayOrder; }
+        });
         focusedSkills = d.focusedSkills || {};
         await saveAll(); // mirror into local storage too, so offline use still works after this
         renderDashboard(false, []);
@@ -6308,7 +6234,16 @@
           }
           assignedPrograms = (ap && ap.value) ? JSON.parse(ap.value) : [];
           trainingHistory = (th && th.value) ? JSON.parse(th.value) : [];
+          trainingHistory.forEach(function(entry){
+            if(entry.programId) return;
+            var fridayOrder = null;
+            if(entry.date === '2026-09-15' && entry.label.indexOf('Friday') !== -1) fridayOrder = 1;
+            if(entry.date === '2026-09-16' && entry.label.indexOf('Strength') !== -1) fridayOrder = 2;
+            if(entry.date === '2026-09-23' && entry.label.indexOf('Strength') !== -1) fridayOrder = 3;
+            if(fridayOrder){ entry.programId = 'pelvicBicepChest'; entry.programOrder = fridayOrder; }
+          });
           focusedSkills = (fs && fs.value) ? JSON.parse(fs.value) : {};
+          saveAll();
           renderDashboard(false, []);
           return;
         }
