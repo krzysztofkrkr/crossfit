@@ -1952,6 +1952,102 @@
   /* ================= This Week's WODs (real logged/programmed sessions) ================= */
   var WEEKLY_WODS = [
   {
+    "id": "wed2312",
+    "day": "Środa 23.12 — Clean + Front Squat + Intervals",
+    "categories": [
+      "oly",
+      "cond"
+    ],
+    "summary": "Accumulate A+B (20' cap): technika głębokości z pustą sztangą, potem 5RM Clean + Front Squats po RPE (7 serii, szacunek do 80 kg). Interwały 2'-2'-2'-3' w drabince T2B i thrusterów, Intermediate 40 kg.",
+    "blocks": [
+      {
+        "title": "Warm-up 1 — Mobilność (2 rundy)",
+        "progression": false,
+        "completionType": "doneNotDone",
+        "lines": [
+          "30 s na rękę Front rack PVC stretch",
+          "8 na stronę Knee to wall ankle mobilization"
+        ]
+      },
+      {
+        "title": "Warm-up 2 — Aktywacja (2 rundy)",
+        "progression": false,
+        "completionType": "doneNotDone",
+        "lines": [
+          "6 na stronę Dead bug",
+          "6 Pause goblet squats (3 s pauzy na dole)"
+        ]
+      },
+      {
+        "title": "A — 4 serie, pusta sztanga 20 kg (technika: głębokość poniżej równoległości)",
+        "progression": false,
+        "rounds": 4,
+        "lines": [
+          "3 Clean Deadlifts",
+          "3 Drop Cleans — łap na pełnej głębokości",
+          "3 Tempo Front Squats (3 s w dół + 3 s pauzy poniżej równoległości + 1 s w górę). Jeśli technika czysta po 2 seriach, możesz dojść do 30–40 kg."
+        ]
+      },
+      {
+        "title": "B — 5RM: 1 Clean + 5 Front Squats (okno 12'). Każda seria po RPE, ostatnia = maksymalna próba dnia",
+        "progression": false,
+        "rounds": 7,
+        "lines": [
+          {
+            "text": "0:00–7:30 co 90 s (5 serii) RPE 6, 6,5, 7, 7,5, 8; 7:30–11:30 co 2' (2 serie) RPE 9, 9,5–10. Szacunek: 60 / 62,5 / 65 / 70 / 72,5 / 75 / 77,5 kg (limit 80 kg). Ostatnie serie zostań przy 77,5 kg, jeśli technika front squatu się sypie.",
+            "log": {
+              "key": "cleanFS5RM",
+              "mode": "weight_only",
+              "label": "Clean + 5 Front Squat",
+              "rounds": 7,
+              "roundSuggestions": [
+                60,
+                62.5,
+                65,
+                70,
+                72.5,
+                75,
+                77.5
+              ]
+            }
+          },
+          "Clean: w seriach RPE 6–7,5 rób squat clean i łap poniżej równoległości. W seriach RPE 8–10 możesz przejść na power clean, jeśli głębokość psuje front squat. Jeśli clean jest squat clean, ten przysiad liczy się jako pierwsze powtórzenie."
+        ]
+      },
+      {
+        "title": "Conditioning — Intervals 2' · 2' · 2' · 3' ON / 60 s REST",
+        "progression": false,
+        "lines": [
+          "Drabinka rosnąca w AMRAP w każdym interwale: 3-3, 6-6, 9-9, 12-12, 15-15, 18-18… (+3 po każdej rundzie). Po przerwie wracasz dokładnie tam, gdzie skończyłeś.",
+          "Toes to Bar + Barbell Thrusters. Intermediate: sztanga 40 kg (RX 50/35 kg). Thrustery łap poniżej równoległości — praktyka głębokości pod zmęczeniem.",
+          {
+            "text": "Barbell Thruster — Intermediate 40 kg",
+            "log": {
+              "key": "thrusterIntervals",
+              "mode": "weight_only",
+              "label": "Thruster",
+              "rounds": 1,
+              "roundSuggestions": [
+                40
+              ]
+            }
+          },
+          {
+            "text": "Cel: 5 pełnych rund + część szóstej, czyli ok. 90–126 powtórzeń łącznie (T2B + thrustery). Wpisz łączną liczbę powtórzeń.",
+            "log": {
+              "key": "ladderTotalReps",
+              "mode": "count_only",
+              "label": "Łącznie powtórzeń",
+              "unit": "reps"
+            }
+          }
+        ]
+      }
+    ],
+    "notesRx": "Wszystkie ciężary to szacunki. Szacowany 5RM front squat ok. 80 kg wynika z dzisiejszego back squat 90 kg × 3 w tempie (log 22.12). Brak głębokości w squat snatchu to słabość techniczna — pierwsze serie robisz z naciskiem na głębokość, ciężar rośnie dopiero, gdy technika jest czysta. Interwały: ostatni ma 3', zostaw powtórzenia na końcówkę.",
+    "strengthLifts": []
+  },
+  {
     "id": "tue2212",
     "day": "Wtorek 22.12 — Halterofilia + Siła",
     "categories": [
@@ -2072,102 +2168,6 @@
       }
     ],
     "notesRx": "Wszystkie ciężary to szacunki. Roboczy 1RM w snatchu 80 kg jest do potwierdzenia, a 1RM back squat ok. 115 kg wyliczony z logu (105 kg × 3 z 23.09). Zostawiaj 2–3 powtórzenia zapasu w snatch pull i back squat.",
-    "strengthLifts": []
-  },
-  {
-    "id": "wed2312",
-    "day": "Środa 23.12 — Clean + Front Squat + Intervals",
-    "categories": [
-      "oly",
-      "cond"
-    ],
-    "summary": "Accumulate A+B (20' cap): technika z pustą sztangą, potem 5RM Clean + Front Squats po RPE (7 serii). Na koniec interwały 2'-2'-2'-3' w drabince T2B i thrusterów. Wersja Intermediate: sztanga 40 kg.",
-    "blocks": [
-      {
-        "title": "Warm-up 1 — Mobilność (2 rundy)",
-        "progression": false,
-        "completionType": "doneNotDone",
-        "lines": [
-          "30 s na rękę Front rack PVC stretch",
-          "8 na stronę Knee to wall ankle mobilization"
-        ]
-      },
-      {
-        "title": "Warm-up 2 — Aktywacja (2 rundy)",
-        "progression": false,
-        "completionType": "doneNotDone",
-        "lines": [
-          "6 na stronę Dead bug",
-          "6 Pause goblet squats (3 s pauzy na dole)"
-        ]
-      },
-      {
-        "title": "A — 4 serie, pusta sztanga 20 kg",
-        "progression": false,
-        "rounds": 4,
-        "lines": [
-          "3 Clean Deadlifts",
-          "3 Drop Cleans",
-          "3 Tempo Front Squats (3 s w dół + 3 s pauzy + 1 s w górę)"
-        ]
-      },
-      {
-        "title": "B — 5RM: 1 Clean + 5 Front Squats (okno 12'). Każda seria po RPE, ostatnia = maksymalna próba dnia",
-        "progression": false,
-        "rounds": 7,
-        "lines": [
-          {
-            "text": "0:00–7:30 co 90 s (5 serii) RPE 6, 6,5, 7, 7,5, 8, potem 7:30–11:30 co 2' (2 serie) RPE 9, 9,5–10. Szacunek: ok. 60 / 62,5 / 65 / 67,5 / 70 / 72,5 / 75 kg (5RM front squat ok. 75 kg — dostosuj po pierwszych seriach)",
-            "log": {
-              "key": "cleanFS5RM",
-              "mode": "weight_only",
-              "label": "Clean + 5 Front Squat",
-              "rounds": 7,
-              "roundSuggestions": [
-                60,
-                62.5,
-                65,
-                67.5,
-                70,
-                72.5,
-                75
-              ]
-            }
-          },
-          "Jeśli clean jest squat clean, ten przysiad liczy się jako pierwsze powtórzenie."
-        ]
-      },
-      {
-        "title": "Conditioning — Intervals 2' · 2' · 2' · 3' ON / 60 s REST",
-        "progression": false,
-        "lines": [
-          "Drabinka rosnąca w AMRAP w każdym interwale: 3-3, 6-6, 9-9, 12-12, 15-15, 18-18… (+3 po każdej rundzie). Po przerwie wracasz dokładnie tam, gdzie skończyłeś.",
-          "Toes to Bar + Barbell Thrusters. Intermediate: sztanga 40 kg (RX 50/35 kg).",
-          {
-            "text": "Barbell Thruster — Intermediate 40 kg",
-            "log": {
-              "key": "thrusterIntervals",
-              "mode": "weight_only",
-              "label": "Thruster",
-              "rounds": 1,
-              "roundSuggestions": [
-                40
-              ]
-            }
-          },
-          {
-            "text": "Cel: 5 pełnych rund + część szóstej, czyli ok. 90–126 powtórzeń łącznie (T2B + thrustery). Wpisz łączną liczbę powtórzeń.",
-            "log": {
-              "key": "ladderTotalReps",
-              "mode": "count_only",
-              "label": "Łącznie powtórzeń",
-              "unit": "reps"
-            }
-          }
-        ]
-      }
-    ],
-    "notesRx": "Środowy front squat 5RM ok. 75 kg to szacunek (log: front squat 65 kg z 4.12), a RPE decyduje o ciężarze. Clean musi być lżejszy niż limit front squat. W intervals ostatni interwał trwa 3', więc zostaw sobie powtórzenia na końcówkę.",
     "strengthLifts": []
   },
   {
