@@ -1950,120 +1950,340 @@
   var CALIBRATION_LOG_LIMIT = 3; // number of logs before calibrating mode turns off
 
   /* ================= This Week's WODs (real logged/programmed sessions) ================= */
-  var WEEKLY_WODS = [{
-  "id": "mon2112",
-  "day": "Poniedziałek 21.12 — Pause Snatch + Partner AMRAP",
-  "categories": [
-    "oly",
-    "cond"
-  ],
-  "summary": "Pause snatch (9 serii co 1:30, robocze 1RM 70 kg — tymczasowe) oraz 14-minutowy partner AMRAP: synchro burpees, snatche dzielone, bieg 300 m. Wersja Intermediate: sztanga 30 kg.",
-  "blocks": [
-    {
-      "title": "Warm-up 1 — Mobilność (2 rundy)",
-      "progression": false,
-      "completionType": "doneNotDone",
-      "lines": [
-        "30 s na stronę Banded lat stretch (guma na rigu)",
-        "30 s Frog stretch (kołysanie w przód i w tył)"
-      ]
-    },
-    {
-      "title": "Warm-up 2 — Aktywacja (2 rundy)",
-      "progression": false,
-      "completionType": "doneNotDone",
-      "lines": [
-        "6 Snatch grip RDL z pustą sztangą (2 s pauzy pod kolanem)",
-        "5 Snatch press z PVC lub pustą sztangą"
-      ]
-    },
-    {
-      "title": "Warm-up 3 — Aproksymacja",
-      "progression": false,
-      "completionType": "doneNotDone",
-      "lines": [
-        "Pusta sztanga: 3 Pause snatch, pauza w pozycji każdego poziomu",
-        "2 Pause snatch @40% (~27,5 kg)",
-        "2 Pause snatch @50% (~35 kg)"
-      ]
-    },
-    {
-      "title": "Pause Snatch — co 1:30, 9 serii (13:30). Robocze 1RM = 70 kg (tymczasowe)",
-      "progression": false,
-      "rounds": 9,
-      "lines": [
-        {
-          "text": "2 serie × 4 Pause snatch @60% 1RM (~42,5 kg)",
-          "log": {
-            "key": "pauseSnatch60",
-            "mode": "weight_only",
-            "label": "Pause Snatch 60%",
-            "rounds": 2,
-            "roundSuggestions": [
-              42.5,
-              42.5
-            ]
+  var WEEKLY_WODS = [
+  {
+    "id": "tue2212",
+    "day": "Wtorek 22.12 — Halterofilia + Siła",
+    "categories": [
+      "oly",
+      "strength"
+    ],
+    "summary": "Snatch balance + overhead squat, hang snatch, snatch pull z pauzą i back squat tempo. Ciężary liczone od roboczego 1RM w snatchu 80 kg (do potwierdzenia) i szacowanego 1RM back squat ok. 115 kg.",
+    "blocks": [
+      {
+        "title": "Aktywacja (3 rundy)",
+        "progression": false,
+        "completionType": "doneNotDone",
+        "lines": [
+          "8 Cuban Press z PVC (lub pustym gryfem)",
+          "10 Good Mornings z gumą",
+          "6 na stronę World's Greatest Stretch z rotacją tułowia",
+          "30 s Dead Bug z naciskiem talerza (2,5–5 kg)"
+        ]
+      },
+      {
+        "title": "Rozgrzewka specyficzna — pusta sztanga 20 kg (3 rundy, fiksacja łopatek)",
+        "progression": false,
+        "completionType": "doneNotDone",
+        "lines": [
+          "3 Snatch Grip RDL, tempo 3 s",
+          "3 Muscle Snatch bez kontaktu",
+          "3 Press w pozycji odbioru (Sots Press)"
+        ]
+      },
+      {
+        "title": "A — Snatch Balance + Overhead Squat (1 + 2 × 3 serie @75%)",
+        "progression": false,
+        "rounds": 3,
+        "lines": [
+          {
+            "text": "1 Snatch Balance + 2 Overhead Squat @75% (~60 kg). Jeśli barki są zmęczone po poniedziałku, zacznij od 55 kg.",
+            "log": {
+              "key": "snatchBalanceOHS",
+              "mode": "weight_only",
+              "label": "Snatch Balance + OHS",
+              "rounds": 3,
+              "roundSuggestions": [
+                55,
+                60,
+                60
+              ]
+            }
+          },
+          "Overhead squat: łopatki zablokowane, pauza 2 s na dole, bez ugięcia łokci."
+        ]
+      },
+      {
+        "title": "B — Hang Snatch (5 serii × 2 @70–80%)",
+        "progression": false,
+        "rounds": 5,
+        "lines": [
+          {
+            "text": "2 Hang Snatch, rosnąco od ~55 kg do ~62,5 kg (70–80% z 80 kg)",
+            "log": {
+              "key": "hangSnatch2212",
+              "mode": "weight_only",
+              "label": "Hang Snatch",
+              "rounds": 5,
+              "roundSuggestions": [
+                55,
+                57.5,
+                60,
+                60,
+                62.5
+              ]
+            }
           }
-        },
-        {
-          "text": "3 serie × 2 Pause snatch @70% 1RM (~50 kg)",
-          "log": {
-            "key": "pauseSnatch70",
-            "mode": "weight_only",
-            "label": "Pause Snatch 70%",
-            "rounds": 3,
-            "roundSuggestions": [
-              50,
-              50,
-              50
-            ]
+        ]
+      },
+      {
+        "title": "Siła 1 — Snatch Pull z pauzą 2 s pod kolanem (4 × 3 @90–95%)",
+        "progression": false,
+        "rounds": 4,
+        "lines": [
+          {
+            "text": "3 Snatch Pull, pauza 2 s pod kolanem, ~72–76 kg (90–95% z 80 kg)",
+            "log": {
+              "key": "snatchPullPause",
+              "mode": "weight_only",
+              "label": "Snatch Pull (pauza)",
+              "rounds": 4,
+              "roundSuggestions": [
+                72.5,
+                75,
+                75,
+                75
+              ]
+            }
           }
-        },
-        {
-          "text": "4 serie × 1 Pause snatch @80% 1RM (~55–57,5 kg)",
-          "log": {
-            "key": "pauseSnatch80",
-            "mode": "weight_only",
-            "label": "Pause Snatch 80%",
-            "rounds": 4,
-            "roundSuggestions": [
-              55,
-              55,
-              55,
-              57.5
-            ]
+        ]
+      },
+      {
+        "title": "Siła 2 — Back Squat, tempo 3-1-X-0 (4 × 3 @75%)",
+        "progression": false,
+        "rounds": 4,
+        "lines": [
+          {
+            "text": "3 Back Squat, 3 s w dół, 1 s pauzy, wyjście szybko, ~85 kg (75% z ok. 115 kg)",
+            "log": {
+              "key": "backSquatTempo2212",
+              "mode": "weight_only",
+              "label": "Back Squat (tempo)",
+              "rounds": 4,
+              "roundSuggestions": [
+                82.5,
+                85,
+                85,
+                85
+              ]
+            }
           }
-        },
-        "Start z podłogi i pierwszy ciąg wolny, kontrolowany. W każdym powtórzeniu pauza 2 s nad kolanem."
-      ]
-    },
-    {
-      "title": "Partner Conditioning — AMRAP 14' (cel: 4 pełne rundy + początek piątej)",
-      "progression": false,
-      "completionType": "amrapScore",
-      "repsPerRound": 30,
-      "lines": [
-        "10 Synchro bar-facing burpees",
-        {
-          "text": "20 Barbell snatches (dzielone, np. 5 + 5) — Intermediate 30 kg (RX 40/30 kg)",
-          "log": {
-            "key": "partnerSnatchBar",
-            "mode": "weight_only",
-            "label": "Sztanga w AMRAP",
-            "roundSuggestions": [
-              30
-            ]
+        ]
+      }
+    ],
+    "notesRx": "Wszystkie ciężary to szacunki. Roboczy 1RM w snatchu 80 kg jest do potwierdzenia, a 1RM back squat ok. 115 kg wyliczony z logu (105 kg × 3 z 23.09). Zostawiaj 2–3 powtórzenia zapasu w snatch pull i back squat.",
+    "strengthLifts": []
+  },
+  {
+    "id": "wed2312",
+    "day": "Środa 23.12 — Clean + Front Squat + Intervals",
+    "categories": [
+      "oly",
+      "cond"
+    ],
+    "summary": "Accumulate A+B (20' cap): technika z pustą sztangą, potem 5RM Clean + Front Squats po RPE (7 serii). Na koniec interwały 2'-2'-2'-3' w drabince T2B i thrusterów. Wersja Intermediate: sztanga 40 kg.",
+    "blocks": [
+      {
+        "title": "Warm-up 1 — Mobilność (2 rundy)",
+        "progression": false,
+        "completionType": "doneNotDone",
+        "lines": [
+          "30 s na rękę Front rack PVC stretch",
+          "8 na stronę Knee to wall ankle mobilization"
+        ]
+      },
+      {
+        "title": "Warm-up 2 — Aktywacja (2 rundy)",
+        "progression": false,
+        "completionType": "doneNotDone",
+        "lines": [
+          "6 na stronę Dead bug",
+          "6 Pause goblet squats (3 s pauzy na dole)"
+        ]
+      },
+      {
+        "title": "A — 4 serie, pusta sztanga 20 kg",
+        "progression": false,
+        "rounds": 4,
+        "lines": [
+          "3 Clean Deadlifts",
+          "3 Drop Cleans",
+          "3 Tempo Front Squats (3 s w dół + 3 s pauzy + 1 s w górę)"
+        ]
+      },
+      {
+        "title": "B — 5RM: 1 Clean + 5 Front Squats (okno 12'). Każda seria po RPE, ostatnia = maksymalna próba dnia",
+        "progression": false,
+        "rounds": 7,
+        "lines": [
+          {
+            "text": "0:00–7:30 co 90 s (5 serii) RPE 6, 6,5, 7, 7,5, 8, potem 7:30–11:30 co 2' (2 serie) RPE 9, 9,5–10. Szacunek: ok. 60 / 62,5 / 65 / 67,5 / 70 / 72,5 / 75 kg (5RM front squat ok. 75 kg — dostosuj po pierwszych seriach)",
+            "log": {
+              "key": "cleanFS5RM",
+              "mode": "weight_only",
+              "label": "Clean + 5 Front Squat",
+              "rounds": 7,
+              "roundSuggestions": [
+                60,
+                62.5,
+                65,
+                67.5,
+                70,
+                72.5,
+                75
+              ]
+            }
+          },
+          "Jeśli clean jest squat clean, ten przysiad liczy się jako pierwsze powtórzenie."
+        ]
+      },
+      {
+        "title": "Conditioning — Intervals 2' · 2' · 2' · 3' ON / 60 s REST",
+        "progression": false,
+        "lines": [
+          "Drabinka rosnąca w AMRAP w każdym interwale: 3-3, 6-6, 9-9, 12-12, 15-15, 18-18… (+3 po każdej rundzie). Po przerwie wracasz dokładnie tam, gdzie skończyłeś.",
+          "Toes to Bar + Barbell Thrusters. Intermediate: sztanga 40 kg (RX 50/35 kg).",
+          {
+            "text": "Barbell Thruster — Intermediate 40 kg",
+            "log": {
+              "key": "thrusterIntervals",
+              "mode": "weight_only",
+              "label": "Thruster",
+              "rounds": 1,
+              "roundSuggestions": [
+                40
+              ]
+            }
+          },
+          {
+            "text": "Cel: 5 pełnych rund + część szóstej, czyli ok. 90–126 powtórzeń łącznie (T2B + thrustery). Wpisz łączną liczbę powtórzeń.",
+            "log": {
+              "key": "ladderTotalReps",
+              "mode": "count_only",
+              "label": "Łącznie powtórzeń",
+              "unit": "reps"
+            }
           }
-        },
-        "300 m Run (razem)",
-        "Wynik: rundy + powtórzenia pary (runda = 10 burpees + 20 snatchy; bieg nie liczy się do powtórzeń)"
-      ]
-    }
-  ],
-  "notesRx": "Roboczy 1RM w snatchu = 70 kg jest założeniem do potwierdzenia. Pauza i wolny pierwszy ciąg sprawiają, że ciężar jest odczuwalnie cięższy niż zwykły snatch na tym samym procencie; jeśli 80% idzie czysto, ale wolno, zostań przy 55 kg. Pace AMRAP: około 3:00–3:15 na rundę, bieg jest limitem wyniku.",
-  "strengthLifts": []
-}
-  ];
+        ]
+      }
+    ],
+    "notesRx": "Środowy front squat 5RM ok. 75 kg to szacunek (log: front squat 65 kg z 4.12), a RPE decyduje o ciężarze. Clean musi być lżejszy niż limit front squat. W intervals ostatni interwał trwa 3', więc zostaw sobie powtórzenia na końcówkę.",
+    "strengthLifts": []
+  },
+  {
+    "id": "mon2112",
+    "day": "Poniedziałek 21.12 — Pause Snatch + Partner AMRAP",
+    "categories": [
+      "oly",
+      "cond"
+    ],
+    "summary": "Pause snatch (9 serii co 1:30, robocze 1RM 70 kg — tymczasowe) oraz 14-minutowy partner AMRAP: synchro burpees, snatche dzielone, bieg 300 m. Wersja Intermediate: sztanga 30 kg.",
+    "blocks": [
+      {
+        "title": "Warm-up 1 — Mobilność (2 rundy)",
+        "progression": false,
+        "completionType": "doneNotDone",
+        "lines": [
+          "30 s na stronę Banded lat stretch (guma na rigu)",
+          "30 s Frog stretch (kołysanie w przód i w tył)"
+        ]
+      },
+      {
+        "title": "Warm-up 2 — Aktywacja (2 rundy)",
+        "progression": false,
+        "completionType": "doneNotDone",
+        "lines": [
+          "6 Snatch grip RDL z pustą sztangą (2 s pauzy pod kolanem)",
+          "5 Snatch press z PVC lub pustą sztangą"
+        ]
+      },
+      {
+        "title": "Warm-up 3 — Aproksymacja",
+        "progression": false,
+        "completionType": "doneNotDone",
+        "lines": [
+          "Pusta sztanga: 3 Pause snatch, pauza w pozycji każdego poziomu",
+          "2 Pause snatch @40% (~27,5 kg)",
+          "2 Pause snatch @50% (~35 kg)"
+        ]
+      },
+      {
+        "title": "Pause Snatch — co 1:30, 9 serii (13:30). Robocze 1RM = 70 kg (tymczasowe)",
+        "progression": false,
+        "rounds": 9,
+        "lines": [
+          {
+            "text": "2 serie × 4 Pause snatch @60% 1RM (~42,5 kg)",
+            "log": {
+              "key": "pauseSnatch60",
+              "mode": "weight_only",
+              "label": "Pause Snatch 60%",
+              "rounds": 2,
+              "roundSuggestions": [
+                42.5,
+                42.5
+              ]
+            }
+          },
+          {
+            "text": "3 serie × 2 Pause snatch @70% 1RM (~50 kg)",
+            "log": {
+              "key": "pauseSnatch70",
+              "mode": "weight_only",
+              "label": "Pause Snatch 70%",
+              "rounds": 3,
+              "roundSuggestions": [
+                50,
+                50,
+                50
+              ]
+            }
+          },
+          {
+            "text": "4 serie × 1 Pause snatch @80% 1RM (~55–57,5 kg)",
+            "log": {
+              "key": "pauseSnatch80",
+              "mode": "weight_only",
+              "label": "Pause Snatch 80%",
+              "rounds": 4,
+              "roundSuggestions": [
+                55,
+                55,
+                55,
+                57.5
+              ]
+            }
+          },
+          "Start z podłogi i pierwszy ciąg wolny, kontrolowany. W każdym powtórzeniu pauza 2 s nad kolanem."
+        ]
+      },
+      {
+        "title": "Partner Conditioning — AMRAP 14' (cel: 4 pełne rundy + początek piątej)",
+        "progression": false,
+        "completionType": "amrapScore",
+        "repsPerRound": 30,
+        "lines": [
+          "10 Synchro bar-facing burpees",
+          {
+            "text": "20 Barbell snatches (dzielone, np. 5 + 5) — Intermediate 30 kg (RX 40/30 kg)",
+            "log": {
+              "key": "partnerSnatchBar",
+              "mode": "weight_only",
+              "label": "Sztanga w AMRAP",
+              "roundSuggestions": [
+                30
+              ]
+            }
+          },
+          "300 m Run (razem)",
+          "Wynik: rundy + powtórzenia pary (runda = 10 burpees + 20 snatchy; bieg nie liczy się do powtórzeń)"
+        ]
+      }
+    ],
+    "notesRx": "Roboczy 1RM w snatchu = 70 kg jest założeniem do potwierdzenia. Pauza i wolny pierwszy ciąg sprawiają, że ciężar jest odczuwalnie cięższy niż zwykły snatch na tym samym procencie; jeśli 80% idzie czysto, ale wolno, zostań przy 55 kg. Pace AMRAP: około 3:00–3:15 na rundę, bieg jest limitem wyniku.",
+    "strengthLifts": []
+  }
+];
 
   /* Renders a block's lines as a neat spec list: "Min N:" lines get a small tag,
      lines beginning with a rep count get the number bolded for scannability. */
