@@ -1952,6 +1952,291 @@
   /* ================= This Week's WODs (real logged/programmed sessions) ================= */
   var WEEKLY_WODS = [
   {
+    "id": "wed3012",
+    "day": "Środa 30.12 — Biceps + Klatka + Abs (60 min)",
+    "categories": [
+      "strength",
+      "gym"
+    ],
+    "summary": "Sesja ~55 min: biceps (łamana + hammer + przedramię), klatka (bench, incline DB, push-up/DB fly) i abs w formie okrągłej z progresją do toes to bar. Ciężary z progresją od ostatnich wyników: łamana 25→27,5 kg, hammer 17,5→20 kg, bench 90×3 → 4×8 przy ok. 72,5 kg.",
+    "blocks": [
+      {
+        "title": "1 · Rozgrzewka (5') — 2 rundy",
+        "progression": false,
+        "completionType": "doneNotDone",
+        "lines": [
+          "15 Band pull-aparts",
+          "10 Scap push-ups",
+          "8 wolnych Push-upów (3 s w dół)",
+          "15 Band curls (lekka guma)",
+          "10 Wrist rocks"
+        ]
+      },
+      {
+        "title": "2 · Biceps (14') — łamana + hammer w superserii, 3 rundy",
+        "progression": false,
+        "rounds": 3,
+        "lines": [
+          {
+            "text": "Preacher curl na sztandze łamanej, 10 powtórzeń: ostatnio 25 kg → dziś 27,5 kg łącznie (RIR 2). Jeśli 10 czystych we wszystkich seriach, dodaj 2,5 kg następnym razem.",
+            "log": {
+              "key": "preacherCurl3010",
+              "mode": "weight_only",
+              "label": "Preacher Curl (łamana)",
+              "rounds": 3,
+              "roundSuggestions": [
+                27.5,
+                27.5,
+                27.5
+              ]
+            }
+          },
+          {
+            "text": "Seated hammer curl, 8–10 powtórzeń/rękę: ostatnio 17,5 kg × 10 → dziś 20 kg × 8. Gdy 3 × 10, kolejny skok.",
+            "log": {
+              "key": "hammerCurl3012",
+              "mode": "weight_only",
+              "label": "Hammer Curl",
+              "rounds": 3,
+              "roundSuggestions": [
+                20,
+                20,
+                20
+              ]
+            }
+          },
+          {
+            "text": "Wrist curl 2 × 15 (po bicepsie): 12,5 kg łącznie lub 2 × 6,25 kg na rękę, kontrolowanie bez bujania.",
+            "log": {
+              "key": "wristCurl3012",
+              "mode": "weight_only",
+              "label": "Wrist Curl",
+              "rounds": 2,
+              "roundSuggestions": [
+                12.5,
+                12.5
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "3 · Klatka (20') — 4 serie bench + 2 pomocnicze",
+        "progression": false,
+        "rounds": 4,
+        "lines": [
+          {
+            "text": "Bench press 4 × 8 @RPE 7–8: ostatni ciężki wynik 90 kg × 3 (6.10), dlatego dziś ~72,5 kg (ok. 73% z szacowanego 1RM ok. 99 kg). Zostaw 2 powtórzenia zapasu; jeśli łatwo, +2,5 kg w ostatniej serii.",
+            "log": {
+              "key": "benchPress4x8",
+              "mode": "weight_only",
+              "label": "Bench Press 4×8",
+              "rounds": 4,
+              "roundSuggestions": [
+                70,
+                72.5,
+                72.5,
+                72.5
+              ]
+            }
+          },
+          {
+            "text": "Incline DB press 3 × 10: 25 kg na rękę (ostatnio DB bench 30 kg × 12). Kontrola w dół.",
+            "log": {
+              "key": "inclineDBPress",
+              "mode": "weight_only",
+              "label": "Incline DB Press",
+              "rounds": 3,
+              "roundSuggestions": [
+                25,
+                25,
+                25
+              ]
+            }
+          },
+          {
+            "text": "DB fly 3 × 12 superseria z push-upami: 12,5 kg na rękę, delikatne rozciągnięcie, bez bólu w barku.",
+            "log": {
+              "key": "dbFly",
+              "mode": "weight_only",
+              "label": "DB Fly",
+              "rounds": 3,
+              "roundSuggestions": [
+                12.5,
+                12.5,
+                12.5
+              ]
+            }
+          },
+          {
+            "text": "Push-up 3 × 12, tempo 3-1-1 (3 s w dół). Wpisz łączną liczbę powtórzeń.",
+            "log": {
+              "key": "pushupTempo",
+              "mode": "count_only",
+              "label": "Push-up tempo",
+              "unit": "reps",
+              "rounds": "reps"
+            }
+          }
+        ]
+      },
+      {
+        "title": "4 · Abs (12') — co 3 minuty, 4 rundy (praca ~2 min, reszta odpoczynek)",
+        "progression": false,
+        "rounds": 4,
+        "completionType": "roundsAndDifficulty",
+        "maxRounds": 4,
+        "lines": [
+          "Hanging knee-to-elbow 6–8 (progresja do toes to bar: nogi mają dojść wyżej niż w ostatnim T2B)",
+          {
+            "text": "Rotational throw o ścianę 8/stronę, piłka 5 kg",
+            "log": {
+              "key": "rotThrow",
+              "mode": "weight_only",
+              "label": "Rotational Throw (kg piłki)",
+              "rounds": 4,
+              "roundSuggestions": [
+                5,
+                5,
+                5,
+                5
+              ]
+            }
+          },
+          "Pallof press z gumą 10/stronę, RPE 7",
+          "Hollow hold 20 s + 10 powolnych dead bugs (2 s na powtórzenie)"
+        ]
+      },
+      {
+        "title": "5 · Mobilność (4')",
+        "progression": false,
+        "completionType": "doneNotDone",
+        "lines": [
+          "Thread the needle 8/stronę",
+          "Stretch nadgarstków 2 × 30 s",
+          "Banded lat stretch 30 s/stronę",
+          "Door pec stretch 30 s/stronę"
+        ]
+      }
+    ],
+    "notesRx": "Całość zmieści się w ok. 55–58 minut, jeśli nie przedłużysz odpoczynków. Wszystkie ciężary to szacunki; zostaw 2 powtórzenia zapasu. Progresja: łamana +2,5 kg, hammer +2,5 kg/rękę, bench 4×8 zamiast ostatniego pojedynku na 3.",
+    "strengthLifts": []
+  },
+  {
+    "id": "tue2912",
+    "day": "Wtorek 29.12 — Halterofilia (Clean + Front Squat + Split Jerk)",
+    "categories": [
+      "oly",
+      "strength"
+    ],
+    "summary": "Complex clean spod kolana + front squat + split jerk (5 serii @74–78%), clean deadlift z deficytu i front squat z pauzą. Ciężary liczone od C&J 93 kg, deadliftu 130 kg i roboczego front squat 1RM ok. 90 kg (niepotwierdzony).",
+    "blocks": [
+      {
+        "title": "Rozgrzewka specyficzna — 3 rundy z rosnącym ciężarem",
+        "progression": false,
+        "rounds": 3,
+        "lines": [
+          {
+            "text": "3 Clean Pull: ~50 / 60 / 70 kg w kolejnych rundach",
+            "log": {
+              "key": "warmupCleanPull",
+              "mode": "weight_only",
+              "label": "Clean Pull (rozgrzewka)",
+              "rounds": 3,
+              "roundSuggestions": [
+                50,
+                60,
+                70
+              ]
+            }
+          },
+          {
+            "text": "3 Tall Clean: ~40 / 50 / 60 kg w kolejnych rundach",
+            "log": {
+              "key": "warmupTallClean",
+              "mode": "weight_only",
+              "label": "Tall Clean (rozgrzewka)",
+              "rounds": 3,
+              "roundSuggestions": [
+                40,
+                50,
+                60
+              ]
+            }
+          },
+          "3 Split Jerk Footwork drills (bez sztangi, samo przesunięcie stóp)"
+        ]
+      },
+      {
+        "title": "Główna praca (15') — Complex 5 serii @74–78%: 1 Clean spod kolana + 1 Front Squat + 1 Split Jerk",
+        "progression": false,
+        "rounds": 5,
+        "lines": [
+          {
+            "text": "Complex bez odkładania sztangi: ~67,5 / 70 / 70 / 72,5 / 72,5 kg (73–78% z C&J 93 kg). Jeśli któraś część się psuje, zostań na 70 kg.",
+            "log": {
+              "key": "complexCleanFSJerk",
+              "mode": "weight_only",
+              "label": "Complex Clean+FS+Jerk",
+              "rounds": 5,
+              "roundSuggestions": [
+                67.5,
+                70,
+                70,
+                72.5,
+                72.5
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Siła 1 — Clean Deadlift z deficytu 15–20 kg (3 × 4 @90–95%)",
+        "progression": false,
+        "rounds": 3,
+        "lines": [
+          {
+            "text": "3 × 4 Clean Deadlift z talerza 15–20 kg: start ~85 kg, jeśli szybko i czysto, dochodź do 90–95 kg. Plecy w pozycji, bez szarpania.",
+            "log": {
+              "key": "cleanDeadliftDeficit",
+              "mode": "weight_only",
+              "label": "Clean Deadlift (deficyt)",
+              "rounds": 3,
+              "roundSuggestions": [
+                85,
+                90,
+                92.5
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Siła 2 — Front Squat z pauzą 2 s na dole (3 × 3 @78%)",
+        "progression": false,
+        "rounds": 3,
+        "lines": [
+          {
+            "text": "3 × 3 Front Squat, pauza 2 s poniżej równoległości, łokcie wysoko: ~67,5 / 70 / 70 kg (78% z roboczego 1RM ok. 90 kg).",
+            "log": {
+              "key": "frontSquatPause",
+              "mode": "weight_only",
+              "label": "Front Squat (pauza)",
+              "rounds": 3,
+              "roundSuggestions": [
+                67.5,
+                70,
+                70
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "notesRx": "Wszystkie ciężary to szacunki. Front squat 1RM ok. 90 kg nie jest potwierdzony — jeśli faktycznie ok. 85 kg, zostań przy ok. 66 kg. Zostaw 2–3 powtórzenia zapasu w siłowych seriach.",
+    "strengthLifts": []
+  },
+  {
     "id": "wed2312",
     "day": "Środa 23.12 — Clean + Front Squat + Intervals",
     "categories": [
