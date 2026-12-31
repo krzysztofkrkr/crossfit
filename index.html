@@ -1952,6 +1952,161 @@
   /* ================= This Week's WODs (real logged/programmed sessions) ================= */
   var WEEKLY_WODS = [
   {
+    "id": "byebye2026",
+    "day": "Czwartek 31.12 — Bye Bye 2026 (partner, for time)",
+    "categories": [
+      "cond",
+      "oly",
+      "gym"
+    ],
+    "summary": "6 rund w parze: burpees over bar synchro, T2B, box jump overs, ring rows, pull-ups, HSPU z cannon, 2 shuttle runy w każdej rundzie oraz lekkie ciężary snatch, squat clean, squat snatch i C&J. Linie bez 'a repartir' wykonuje każdy z pary. RX 60/45, 70/50, 80/55 kg; poniżej propozycje kg dla Ciebie (robocze 1RM: snatch 80, squat clean ok. 90–93, C&J 93).",
+    "blocks": [
+      {
+        "title": "Rozgrzewka (8') — 2 rundy",
+        "progression": false,
+        "completionType": "doneNotDone",
+        "lines": [
+          "5 Burpees over bar",
+          "8 Knee raises / kip swings",
+          "3 Squat Snatch z pustą sztangą, pauza 2 s na dole",
+          "3 Squat Clean z pustą sztangą",
+          "1 Shuttle Run"
+        ]
+      },
+      {
+        "title": "Runda 1 — 20 Burpees Over Bar synchro + 26 TTB (a repartir) + 2 Shuttle Run synchro",
+        "progression": false,
+        "lines": [
+          "20 Burpees Over Bar (synchro, obaj)",
+          "26 Toes to Bar (a repartir). Jeśli nogi zatrzymują się w połowie: knees-to-elbows, bo niepełne T2B nie liczą się jako powtórzenia.",
+          "2 Shuttle Run synchro"
+        ]
+      },
+      {
+        "title": "Runda 2 — 20 Box Jump Over + 26 Ring Rows (a repartir) + 2 Shuttle Run + 6 Snatch @60/45 (a repartir)",
+        "progression": false,
+        "lines": [
+          "20 Box Jump Over (każdy)",
+          "26 Ring Rows (a repartir)",
+          "2 Shuttle Run synchro",
+          {
+            "text": "6 Snatch @60 kg (RX) a repartir, czyli 3 na osobę: 75% z roboczego 1RM 80 kg. Weź RX 60 kg.",
+            "log": {
+              "key": "byeSnatch60",
+              "mode": "weight_only",
+              "label": "Snatch RX",
+              "rounds": 1,
+              "roundSuggestions": [
+                60
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Runda 3 — 20 Burpees Over Bar + 26 Pull-ups (a repartir) + 2 Shuttle Run + 6 Squat Clean @70/50 (a repartir)",
+        "progression": false,
+        "lines": [
+          "20 Burpees Over Bar synchro",
+          "26 Pull-ups (a repartir)",
+          "2 Shuttle Run synchro",
+          {
+            "text": "6 Squat Clean @70 kg (RX) a repartir, czyli 3 na osobę: 76–78% z squat clean 90–93 kg. Weź RX 70 kg.",
+            "log": {
+              "key": "byeSquatClean70",
+              "mode": "weight_only",
+              "label": "Squat Clean RX",
+              "rounds": 1,
+              "roundSuggestions": [
+                70
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Runda 4 — 20 Box Jump Over (a repartir) + 26 Pull-ups (a repartir) + 2 Shuttle Run + 6 Squat Snatch @70/50",
+        "progression": false,
+        "lines": [
+          "20 Box Jump Over (a repartir)",
+          "26 Pull-ups (a repartir)",
+          "2 Shuttle Run synchro",
+          {
+            "text": "6 Squat Snatch (bez 'a repartir' — każdy 6 powtórzeń). RX 70 kg to 87,5% z roboczego 1RM 80 kg. Propozycja dla Ciebie: 60 kg (75%).",
+            "log": {
+              "key": "byeSquatSnatch",
+              "mode": "weight_only",
+              "label": "Squat Snatch",
+              "rounds": 1,
+              "roundSuggestions": [
+                60
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Runda 5 — 20 Burpees Over Bar + 26 Pull-ups (a repartir) + 2 Shuttle Run + 6 Clean & Jerk @80/55",
+        "progression": false,
+        "lines": [
+          "20 Burpees Over Bar synchro",
+          "26 Pull-ups (a repartir)",
+          "2 Shuttle Run synchro",
+          {
+            "text": "6 Clean & Jerk (bez 'a repartir' — każdy 6 powtórzeń). RX 80 kg to 86% z C&J 93 kg. Propozycja dla Ciebie: 70 kg (75%).",
+            "log": {
+              "key": "byeCJ",
+              "mode": "weight_only",
+              "label": "Clean & Jerk",
+              "rounds": 1,
+              "roundSuggestions": [
+                70
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Runda 6 — 20 Box Jump Over + 26 HSPU z cannon (a repartir) + 2 Shuttle Run + 6 Squat Clean @80/55 (a repartir)",
+        "progression": false,
+        "lines": [
+          "20 Box Jump Over (każdy)",
+          "26 HSPU z cannon (a repartir). Jeśli pełne HSPU się sypią: HSPU z boxa, jak ostatnio.",
+          "2 Shuttle Run synchro",
+          {
+            "text": "6 Squat Clean a repartir, czyli 3 na osobę. RX 80 kg to 86–89% z squat clean 90–93 kg po 5 rundach zmęczenia. Propozycja dla Ciebie: 72,5 kg (ok. 78–80%).",
+            "log": {
+              "key": "byeSquatClean80",
+              "mode": "weight_only",
+              "label": "Squat Clean",
+              "rounds": 1,
+              "roundSuggestions": [
+                72.5
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Wynik",
+        "progression": false,
+        "lines": [
+          {
+            "text": "Czas pary (sekundy)",
+            "log": {
+              "key": "byeByeTime",
+              "mode": "time_only",
+              "label": "Czas pary",
+              "unit": "sek"
+            }
+          }
+        ]
+      }
+    ],
+    "notesRx": "Cel czasowy to ok. 30–35 min dla pary (szacunek; tempo rund rośnie z ciężarem: ok. 3:30 w rundach 1–2, 4–5:30 w rundach 3–6). Nie ma limitu czasu w opisie. Ciężary RX są akceptowalne w rundach 2, 3 i 6 (squat clean). Squat snatch 70 kg i C&J 80 kg są ciężkie przy 6 powtórzeniach każdy, dlatego propozycja 60 i 70 kg.",
+    "strengthLifts": []
+  },
+  {
     "id": "wed3012",
     "day": "Środa 30.12 — Biceps + Klatka + Abs (60 min)",
     "categories": [
